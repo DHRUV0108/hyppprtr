@@ -1,0 +1,86 @@
+# AppArmor profile for AI agent containers (Podman)
+# Restricts networking to localhost only
+# Denies filesystem escape from container mount points
+
+#include <tunables/global>
+
+profile podman-ai-agent flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+  #include <abstractions/nameservice>
+
+  # Network — localhost only
+  network inet stream,
+  network inet dgram,
+  network inet6 stream,
+  network inet6 dgram,
+  network netlink raw,
+
+  # Deny non-loopback connections (enforced at firewall/network namespace level)
+  # AppArmor network rules combined with Podman --network=slirp4netns:allow_host_loopback=true
+
+  # Container runtime essentials
+  /usr/bin/podman rix,
+  /usr/bin/crun rix,
+  /usr/bin/conmon rix,
+  /usr/libexec/podman/** rix,
+  /usr/lib/** mr,
+  /usr/share/** r,
+  /etc/containers/** r,
+  /etc/subuid r,
+  /etc/subgid r,
+  /etc/resolv.conf r,
+  /etc/hosts r,
+  /etc/localtime r,
+
+  # Podman storage and runtime directories
+  owner @{HOME}/.local/share/containers/ rw,
+  owner @{HOME}/.local/share/containers/** rwk,
+  owner @{HOME}/.config/containers/ r,
+  owner @{HOME}/.config/containers/** r,
+  /run/user/[0-9]*/containers/** rw,
+  /run/user/[0-9]*/libpod/** rw,
+  /run/user/[0-9]*/ r,
+
+  # Allow bind-mounted project workspace (read-write)
+  owner @{HOME}/projects/ r,
+  owner @{HOME}/projects/** rw,
+
+  # Allow reading pass store for API keys (read-only bind mount)
+  owner @{HOME}/.password-store/ r,
+  owner @{HOME}/.password-store/** r,
+
+  # Proc and sys access for container operation
+  /proc/ r,
+  /proc/** r,
+  /sys/ r,
+  /sys/** r,
+  /dev/null rw,
+  /dev/urandom r,
+  /dev/zero r,
+  /dev/full rw,
+  /dev/tty rw,
+  /dev/pts/ r,
+  /dev/pts/* rw,
+  /dev/shm/** rw,
+  /tmp/ r,
+  /tmp/** rwk,
+
+  # Deny filesystem escape
+  deny /boot/** rwklx,
+  deny /etc/shadow rwklx,
+  deny /etc/passwd w,
+  deny /etc/sudoers** rwklx,
+  deny @{HOME}/.ssh/** rwklx,
+  deny @{HOME}/.gnupg/private-keys-v1.d/** rwklx,
+  deny @{HOME}/.config/hypr-setup/** rw,
+  deny @{HOME}/Documents/** rw,
+  deny @{HOME}/Downloads/** rw,
+  deny @{HOME}/second-brain/** rw,
+
+  # Signals for container management
+  signal (send) peer=podman-ai-agent,
+  signal (receive),
+
+  # Ptrace for container inspection
+  ptrace (read, trace) peer=podman-ai-agent,
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  firewalld service: hypr-ssh-out
+  Allows outbound SSH connections (TCP port 22)
+-->
+<service>
+  <short>Hypr-SSH-Out</short>
+  <description>Allow outbound SSH connections. Used for Git operations over SSH, remote server management, and secure file transfers.</description>
+  <port protocol="tcp" port="22"/>
+  <destination/>
+</service>

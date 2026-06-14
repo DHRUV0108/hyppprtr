@@ -1,0 +1,132 @@
+# ============================================================================
+# Hypr-Setup Starship Prompt Configuration
+# Managed by hypr-setup installer — deployed to ~/.config/starship.toml
+# Theme-aware: {{theme_color}} placeholders are filled by hypr-theme engine
+# ============================================================================
+
+# --- Prompt Format -----------------------------------------------------------
+format = """
+$directory\
+$git_branch\
+$git_status\
+$rust\
+$nodejs\
+$python\
+$golang\
+$java\
+$cmd_duration\
+$line_break\
+$character"""
+
+# Right-side prompt
+right_format = """$time"""
+
+# --- Palette (theme-aware) ---------------------------------------------------
+palette = "hypr-theme"
+
+[palettes.hypr-theme]
+foreground = "{{theme_foreground}}"
+background = "{{theme_background}}"
+accent = "{{theme_accent}}"
+surface = "{{theme_surface}}"
+error = "{{theme_error}}"
+success = "{{theme_success}}"
+warning = "{{theme_warning}}"
+info = "{{theme_info}}"
+muted = "{{theme_muted}}"
+
+# --- Directory ---------------------------------------------------------------
+[directory]
+format = "[  $path]($style)[$read_only]($read_only_style) "
+style = "bold accent"
+read_only = " 󰌾"
+read_only_style = "error"
+truncation_length = 3
+truncation_symbol = "…/"
+fish_style_pwd_dir_length = 1
+
+# --- Git Branch --------------------------------------------------------------
+[git_branch]
+format = "[ $symbol$branch(:$remote_branch)]($style) "
+symbol = " "
+style = "bold info"
+truncation_length = 24
+truncation_symbol = "…"
+
+# --- Git Status --------------------------------------------------------------
+[git_status]
+format = '([\[$all_status$ahead_behind\]]($style) )'
+style = "bold warning"
+conflicted = "="
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?${count}"
+stashed = "\\$"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "✘${count}"
+
+# --- Rust --------------------------------------------------------------------
+[rust]
+format = "[ $symbol($version)]($style) "
+symbol = "🦀"
+style = "bold fg:#f74c00"
+detect_files = ["Cargo.toml"]
+
+# --- Node.js -----------------------------------------------------------------
+[nodejs]
+format = "[ $symbol($version)]($style) "
+symbol = " "
+style = "bold fg:#5fa04e"
+detect_files = ["package.json", ".node-version"]
+
+# --- Python ------------------------------------------------------------------
+[python]
+format = "[ $symbol($version)( \\($virtualenv\\))]($style) "
+symbol = " "
+style = "bold fg:#ffde57"
+detect_files = ["pyproject.toml", "requirements.txt", ".python-version"]
+
+# --- Go ----------------------------------------------------------------------
+[golang]
+format = "[ $symbol($version)]($style) "
+symbol = " "
+style = "bold fg:#00add8"
+detect_files = ["go.mod", "go.sum"]
+
+# --- Java --------------------------------------------------------------------
+[java]
+format = "[ $symbol($version)]($style) "
+symbol = " "
+style = "bold fg:#f89820"
+detect_files = ["pom.xml", "build.gradle", "build.gradle.kts"]
+
+# --- Command Duration --------------------------------------------------------
+[cmd_duration]
+format = "[ 󰔟 $duration]($style) "
+style = "bold warning"
+min_time = 2_000
+show_milliseconds = false
+show_notifications = false
+
+# --- Character (prompt indicator) --------------------------------------------
+[character]
+success_symbol = "[❯](bold accent)"
+error_symbol = "[❯](bold error)"
+vimcmd_symbol = "[❮](bold success)"
+
+# --- Time (right prompt) -----------------------------------------------------
+[time]
+disabled = false
+format = "[$time]($style)"
+style = "muted"
+time_format = "%H:%M"
+
+# --- Disabled Modules --------------------------------------------------------
+[package]
+disabled = true
+
+[line_break]
+disabled = false

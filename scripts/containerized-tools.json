@@ -1,0 +1,144 @@
+{
+  "version": "1.0.0",
+  "description": "Manifest of all tools running in Podman containers per language policy (Python/Node never on host)",
+  "runtime_policy": "Only C/C++/Rust/Zig binaries on host. Python/Node tools containerized via rootless Podman.",
+  "container_runtime": "podman",
+  "tools": [
+    {
+      "name": "aider",
+      "description": "AI coding assistant for pair programming with LLMs",
+      "runtime": "python",
+      "runtime_version": "3.12",
+      "container_image": "hypr-setup/aider:latest",
+      "containerfile": "containers/aider/Containerfile",
+      "network": "localhost-only",
+      "bind_mounts": [
+        {
+          "host": "~/projects",
+          "container": "/workspace",
+          "mode": "rw"
+        },
+        {
+          "host": "~/.password-store",
+          "container": "/home/aider/.password-store",
+          "mode": "ro"
+        },
+        {
+          "host": "~/.gnupg",
+          "container": "/home/aider/.gnupg",
+          "mode": "ro"
+        }
+      ],
+      "pass_store_access": true,
+      "entrypoint": "aider",
+      "user": "aider",
+      "security": {
+        "apparmor_profile": "podman-ai-agent",
+        "no_new_privileges": true,
+        "read_only_rootfs": false
+      }
+    },
+    {
+      "name": "crewai",
+      "description": "Multi-agent orchestration framework for complex AI workflows",
+      "runtime": "python",
+      "runtime_version": "3.12",
+      "container_image": "hypr-setup/crewai:latest",
+      "containerfile": "containers/crewai/Containerfile",
+      "network": "localhost-only",
+      "bind_mounts": [
+        {
+          "host": "~/projects",
+          "container": "/workspace",
+          "mode": "rw"
+        },
+        {
+          "host": "~/.password-store",
+          "container": "/home/crewai/.password-store",
+          "mode": "ro"
+        },
+        {
+          "host": "~/.gnupg",
+          "container": "/home/crewai/.gnupg",
+          "mode": "ro"
+        }
+      ],
+      "pass_store_access": true,
+      "entrypoint": "crewai",
+      "user": "crewai",
+      "security": {
+        "apparmor_profile": "podman-ai-agent",
+        "no_new_privileges": true,
+        "read_only_rootfs": false
+      }
+    },
+    {
+      "name": "langgraph",
+      "description": "LangChain-based stateful agent graph framework",
+      "runtime": "python",
+      "runtime_version": "3.12",
+      "container_image": "hypr-setup/langgraph:latest",
+      "containerfile": "containers/langgraph/Containerfile",
+      "network": "localhost-only",
+      "bind_mounts": [
+        {
+          "host": "~/projects",
+          "container": "/workspace",
+          "mode": "rw"
+        },
+        {
+          "host": "~/.password-store",
+          "container": "/home/langgraph/.password-store",
+          "mode": "ro"
+        },
+        {
+          "host": "~/.gnupg",
+          "container": "/home/langgraph/.gnupg",
+          "mode": "ro"
+        }
+      ],
+      "pass_store_access": true,
+      "entrypoint": "python",
+      "user": "langgraph",
+      "security": {
+        "apparmor_profile": "podman-ai-agent",
+        "no_new_privileges": true,
+        "read_only_rootfs": false
+      }
+    },
+    {
+      "name": "openhands",
+      "description": "Autonomous AI software development agent",
+      "runtime": "python",
+      "runtime_version": "3.12",
+      "container_image": "hypr-setup/openhands:latest",
+      "containerfile": "containers/openhands/Containerfile",
+      "network": "localhost-only",
+      "bind_mounts": [
+        {
+          "host": "~/projects",
+          "container": "/workspace",
+          "mode": "rw"
+        },
+        {
+          "host": "~/.password-store",
+          "container": "/home/openhands/.password-store",
+          "mode": "ro"
+        },
+        {
+          "host": "~/.gnupg",
+          "container": "/home/openhands/.gnupg",
+          "mode": "ro"
+        }
+      ],
+      "pass_store_access": true,
+      "entrypoint": "python -m openhands",
+      "user": "openhands",
+      "security": {
+        "apparmor_profile": "podman-ai-agent",
+        "no_new_privileges": true,
+        "read_only_rootfs": false
+      }
+    }
+  ]
+}

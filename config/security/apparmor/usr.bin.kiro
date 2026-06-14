@@ -1,0 +1,69 @@
+# AppArmor profile for Kiro CLI (AI coding assistant)
+# Restricts filesystem access to project directories and tool config
+# Allows network for API communication
+
+#include <tunables/global>
+
+profile kiro /usr/bin/kiro flags=(attach_disconnected) {
+  #include <abstractions/base>
+  #include <abstractions/nameservice>
+  #include <abstractions/openssl>
+
+  # Network access (required for API calls)
+  network inet stream,
+  network inet dgram,
+  network inet6 stream,
+  network inet6 dgram,
+
+  # System libraries
+  /usr/lib/** mr,
+  /usr/share/** r,
+  /etc/ssl/** r,
+  /etc/ca-certificates/** r,
+  /etc/resolv.conf r,
+  /etc/nsswitch.conf r,
+  /etc/hosts r,
+  /etc/localtime r,
+  /proc/ r,
+  /proc/self/** r,
+  /dev/null rw,
+  /dev/urandom r,
+  /tmp/ r,
+  /tmp/** rwk,
+
+  # Kiro binary
+  /usr/bin/kiro rix,
+  owner @{HOME}/.local/bin/kiro rix,
+
+  # Kiro configuration
+  owner @{HOME}/.config/kiro/ rw,
+  owner @{HOME}/.config/kiro/** rw,
+  owner @{HOME}/.kiro/ rw,
+  owner @{HOME}/.kiro/** rw,
+  owner @{HOME}/.cache/kiro/ rw,
+  owner @{HOME}/.cache/kiro/** rw,
+
+  # Allow access to project directories (read-write for code editing)
+  owner @{HOME}/projects/ r,
+  owner @{HOME}/projects/** rw,
+
+  # Allow reading pass store for API keys (read-only)
+  owner @{HOME}/.password-store/** r,
+
+  # Allow git operations
+  /usr/bin/git rix,
+  owner @{HOME}/.gitconfig r,
+  owner @{HOME}/.config/git/** r,
+
+  # Deny access to sensitive system paths
+  deny @{HOME}/.ssh/id_* rw,
+  deny @{HOME}/.gnupg/private-keys-v1.d/** rw,
+  deny @{HOME}/Downloads/** rw,
+  deny @{HOME}/Documents/** rw,
+  deny @{HOME}/second-brain/** rw,
+  deny /etc/shadow r,
+  deny /etc/passwd w,
+
+  # Signals
+  signal (receive) set=(term, kill, int),
+}

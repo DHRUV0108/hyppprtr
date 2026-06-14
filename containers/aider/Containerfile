@@ -1,0 +1,35 @@
+# Containerfile for Aider AI coding assistant
+# Built and run via rootless Podman with localhost-only networking
+# Language policy: Python tools MUST run in containers, never on host
+
+FROM python:3.12-slim AS base
+
+LABEL org.opencontainers.image.title="hypr-setup/aider"
+LABEL org.opencontainers.image.description="Aider AI coding assistant (sandboxed)"
+LABEL org.opencontainers.image.source="https://github.com/paul-gauthier/aider"
+LABEL dev.hypr-setup.component="ai-harness"
+LABEL dev.hypr-setup.runtime="python"
+LABEL dev.hypr-setup.network="localhost-only"
+
+# Install system dependencies required by aider
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        git \
+        curl \
+        ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user
+RUN groupadd -r aider && \
+    useradd -r -g aider -m -d /home/aider -s /bin/bash aider
+
+# Install aider via pip
+RUN pip install --no-cache-dir aider-chat
+
+# Set working directory for bind-mounted project files
+WORKDIR /workspace
+
+# Switch to non-root user
+USER aider
+
+ENTRYPOINT ["aider"]

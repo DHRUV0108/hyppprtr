@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  firewalld service: hypr-https
+  Allows outbound HTTPS connections (TCP port 443)
+-->
+<service>
+  <short>Hypr-HTTPS</short>
+  <description>Allow outbound HTTPS connections. Primary protocol for secure API communication, package downloads, and web browsing.</description>
+  <port protocol="tcp" port="443"/>
+  <destination/>
+</service>

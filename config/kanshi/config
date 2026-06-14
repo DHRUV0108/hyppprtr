@@ -1,0 +1,56 @@
+# kanshi — Declarative multi-monitor profile manager
+# Deployed by modules/15-display.sh
+# Profiles are matched automatically on hot-plug events
+
+# Profile: Laptop only (internal display at native resolution)
+profile laptop-only {
+    output eDP-1 enable mode 1920x1080@60Hz position 0,0 scale 1
+    exec notify-send -u low "Display" "Profile: laptop-only"
+    exec pkill -USR2 waybar || true
+}
+
+# Profile: Laptop + one external monitor (side-by-side, external on the right)
+profile laptop+one-external {
+    output eDP-1 enable mode 1920x1080@60Hz position 0,0 scale 1
+    output DP-1 enable mode 2560x1440@60Hz position 1920,0 scale 1
+    exec notify-send -u low "Display" "Profile: laptop+one-external (DP-1)"
+    exec pkill -USR2 waybar || true
+}
+
+profile laptop+one-external-hdmi {
+    output eDP-1 enable mode 1920x1080@60Hz position 0,0 scale 1
+    output HDMI-A-1 enable mode 1920x1080@60Hz position 1920,0 scale 1
+    exec notify-send -u low "Display" "Profile: laptop+one-external (HDMI-A-1)"
+    exec pkill -USR2 waybar || true
+}
+
+# Profile: Laptop + two external monitors (triple setup)
+profile laptop+two-external {
+    output eDP-1 enable mode 1920x1080@60Hz position 0,0 scale 1
+    output DP-1 enable mode 2560x1440@60Hz position 1920,0 scale 1
+    output HDMI-A-1 enable mode 1920x1080@60Hz position 4480,0 scale 1
+    exec notify-send -u low "Display" "Profile: laptop+two-external"
+    exec pkill -USR2 waybar || true
+}
+
+# Profile: Lid closed with external display (docked mode)
+profile lid-closed-docked {
+    output eDP-1 disable
+    output DP-1 enable mode 2560x1440@60Hz position 0,0 scale 1
+    exec notify-send -u low "Display" "Profile: lid-closed-docked"
+    exec pkill -USR2 waybar || true
+}
+
+profile lid-closed-docked-hdmi {
+    output eDP-1 disable
+    output HDMI-A-1 enable mode 1920x1080@60Hz position 0,0 scale 1
+    exec notify-send -u low "Display" "Profile: lid-closed-docked (HDMI)"
+    exec pkill -USR2 waybar || true
+}
+
+# Fallback: Mirror mode for unrecognized displays
+profile fallback {
+    output "*" enable mode 1920x1080@60Hz position 0,0 scale 1
+    exec notify-send -u normal "Display" "Fallback profile: mirroring all displays"
+    exec pkill -USR2 waybar || true
+}

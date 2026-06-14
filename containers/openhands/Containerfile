@@ -1,0 +1,36 @@
+# Containerfile for OpenHands AI agent
+# Built and run via rootless Podman with localhost-only networking
+# Language policy: Python tools MUST run in containers, never on host
+
+FROM python:3.12-slim AS base
+
+LABEL org.opencontainers.image.title="hypr-setup/openhands"
+LABEL org.opencontainers.image.description="OpenHands AI software development agent (sandboxed)"
+LABEL org.opencontainers.image.source="https://github.com/All-Hands-AI/OpenHands"
+LABEL dev.hypr-setup.component="ai-harness"
+LABEL dev.hypr-setup.runtime="python"
+LABEL dev.hypr-setup.network="localhost-only"
+
+# Install system dependencies required by openhands
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        git \
+        curl \
+        ca-certificates \
+        build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user
+RUN groupadd -r openhands && \
+    useradd -r -g openhands -m -d /home/openhands -s /bin/bash openhands
+
+# Install openhands via pip
+RUN pip install --no-cache-dir openhands-ai
+
+# Set working directory for bind-mounted project files
+WORKDIR /workspace
+
+# Switch to non-root user
+USER openhands
+
+ENTRYPOINT ["python", "-m", "openhands"]

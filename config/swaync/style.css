@@ -1,0 +1,444 @@
+/* SwayNC Stylesheet — Hypr-Setup
+ * Uses {{theme_color}} placeholders for hypr-theme integration.
+ * Deployed by modules/12-notifications.sh to ~/.config/swaync/style.css
+ */
+
+/* ===== Global Variables ===== */
+
+* {
+  font-family: "JetBrains Mono Nerd Font", "Noto Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ===== Notification Window ===== */
+
+.notification-row {
+  outline: none;
+}
+
+.notification-row:focus,
+.notification-row:hover {
+  background: transparent;
+}
+
+.notification {
+  border-radius: 12px;
+  margin: 6px 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  padding: 0;
+  transition: all 300ms ease-in-out;
+}
+
+.notification:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== Notification Content ===== */
+
+.notification-content {
+  background: alpha({{background}}, 0.85);
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid alpha({{surface}}, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.close-button {
+  background: alpha({{surface}}, 0.8);
+  color: {{foreground}};
+  text-shadow: none;
+  padding: 0;
+  border-radius: 50%;
+  margin-top: 8px;
+  margin-right: 8px;
+  box-shadow: none;
+  border: none;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.close-button:hover {
+  box-shadow: none;
+  background: alpha({{accent}}, 0.4);
+  transition: all 200ms ease-in-out;
+  border: none;
+}
+
+.notification-default-action,
+.notification-action {
+  padding: 4px;
+  margin: 0;
+  box-shadow: none;
+  background: transparent;
+  border: none;
+  color: {{foreground}};
+  transition: all 200ms ease-in-out;
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+  background: alpha({{accent}}, 0.15);
+  border-radius: 8px;
+}
+
+/* ===== Notification Actions (Reply, Dismiss, Expand) ===== */
+
+.notification-action {
+  border-radius: 8px;
+  margin: 4px;
+  padding: 6px 12px;
+  background: alpha({{surface}}, 0.6);
+  color: {{foreground}};
+  border: 1px solid alpha({{accent}}, 0.3);
+}
+
+.notification-action:hover {
+  background: alpha({{accent}}, 0.25);
+  border: 1px solid alpha({{accent}}, 0.6);
+}
+
+.notification-action:first-child {
+  margin-left: 8px;
+}
+
+.notification-action:last-child {
+  margin-right: 8px;
+}
+
+/* ===== Inline Reply ===== */
+
+.inline-reply {
+  margin-top: 8px;
+}
+
+.inline-reply-entry {
+  background: alpha({{surface}}, 0.5);
+  color: {{foreground}};
+  caret-color: {{accent}};
+  border: 1px solid alpha({{accent}}, 0.4);
+  border-radius: 8px;
+  padding: 8px 12px;
+  transition: all 200ms ease-in-out;
+}
+
+.inline-reply-entry:focus {
+  border: 1px solid {{accent}};
+  box-shadow: 0 0 0 2px alpha({{accent}}, 0.2);
+}
+
+.inline-reply-button {
+  margin-left: 8px;
+  border-radius: 8px;
+  background: alpha({{accent}}, 0.8);
+  color: {{background}};
+  padding: 6px 12px;
+  border: none;
+  transition: all 200ms ease-in-out;
+}
+
+.inline-reply-button:hover {
+  background: {{accent}};
+}
+
+/* ===== Notification Groups ===== */
+
+.notification-group {
+  margin: 4px 12px;
+}
+
+.notification-group-headers {
+  font-weight: 700;
+  font-size: 13px;
+  color: alpha({{foreground}}, 0.7);
+  padding: 4px 8px;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.notification-group-collapse-button {
+  background: alpha({{surface}}, 0.5);
+  border-radius: 8px;
+  padding: 4px 8px;
+  color: {{foreground}};
+  border: none;
+  transition: all 200ms ease-in-out;
+}
+
+.notification-group-collapse-button:hover {
+  background: alpha({{accent}}, 0.2);
+}
+
+/* ===== Notification Summary ===== */
+
+.summary {
+  font-size: 15px;
+  font-weight: 700;
+  color: {{foreground}};
+  margin-bottom: 2px;
+}
+
+.time {
+  font-size: 12px;
+  font-weight: 400;
+  color: alpha({{foreground}}, 0.5);
+}
+
+.body {
+  font-size: 13px;
+  font-weight: 400;
+  color: alpha({{foreground}}, 0.85);
+  margin-top: 4px;
+}
+
+.body-image {
+  margin-top: 8px;
+  border-radius: 8px;
+}
+
+.notification-image {
+  margin-right: 12px;
+}
+
+/* ===== Urgency Levels ===== */
+
+.low {
+  border-left: 3px solid alpha({{foreground}}, 0.3);
+}
+
+.normal {
+  border-left: 3px solid {{accent}};
+}
+
+.critical {
+  border-left: 3px solid {{error}};
+  background: alpha({{error}}, 0.08);
+}
+
+/* ===== Control Center ===== */
+
+.control-center {
+  background: alpha({{background}}, 0.88);
+  border-radius: 12px;
+  border: 1px solid alpha({{surface}}, 0.5);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  margin: 10px;
+  padding: 16px;
+  backdrop-filter: blur(12px);
+  transition: all 200ms ease-in-out;
+}
+
+.control-center-list {
+  background: transparent;
+}
+
+.control-center-list-placeholder {
+  opacity: 0.5;
+  padding: 24px;
+}
+
+/* ===== Control Center Title/Header ===== */
+
+.widget-title {
+  color: {{foreground}};
+  font-size: 18px;
+  font-weight: 700;
+  margin: 8px 0 12px 0;
+}
+
+.widget-title > button {
+  font-size: 13px;
+  color: {{accent}};
+  background: alpha({{accent}}, 0.1);
+  border: 1px solid alpha({{accent}}, 0.3);
+  border-radius: 8px;
+  padding: 4px 12px;
+  transition: all 200ms ease-in-out;
+}
+
+.widget-title > button:hover {
+  background: alpha({{accent}}, 0.25);
+  border: 1px solid alpha({{accent}}, 0.6);
+}
+
+/* ===== Do Not Disturb Toggle ===== */
+
+.widget-dnd {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: alpha({{surface}}, 0.4);
+}
+
+.widget-dnd > switch {
+  border-radius: 12px;
+  background: alpha({{surface}}, 0.8);
+  border: 1px solid alpha({{foreground}}, 0.15);
+}
+
+.widget-dnd > switch:checked {
+  background: alpha({{accent}}, 0.8);
+  border: 1px solid {{accent}};
+}
+
+.widget-dnd > switch slider {
+  background: {{foreground}};
+  border-radius: 50%;
+  min-width: 18px;
+  min-height: 18px;
+  margin: 2px;
+}
+
+/* ===== Buttons Grid (WiFi, BT, Brightness, Volume, etc.) ===== */
+
+.widget-buttons-grid {
+  padding: 8px 0;
+  margin: 8px 0;
+  border-radius: 10px;
+  background: alpha({{surface}}, 0.25);
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  background: alpha({{surface}}, 0.6);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 4px;
+  min-width: 48px;
+  min-height: 48px;
+  color: {{foreground}};
+  border: 1px solid alpha({{foreground}}, 0.08);
+  font-size: 20px;
+  transition: all 200ms ease-in-out;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+  background: alpha({{accent}}, 0.2);
+  border: 1px solid alpha({{accent}}, 0.4);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
+  background: alpha({{accent}}, 0.35);
+  color: {{accent}};
+  border: 1px solid alpha({{accent}}, 0.6);
+}
+
+/* ===== MPRIS Media Widget ===== */
+
+.widget-mpris {
+  margin: 8px 0;
+  padding: 12px;
+  background: alpha({{surface}}, 0.4);
+  border-radius: 12px;
+  border: 1px solid alpha({{foreground}}, 0.08);
+}
+
+.widget-mpris-player {
+  padding: 8px;
+}
+
+.widget-mpris-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: {{foreground}};
+}
+
+.widget-mpris-subtitle {
+  font-size: 12px;
+  color: alpha({{foreground}}, 0.6);
+}
+
+.widget-mpris > box > button {
+  border-radius: 50%;
+  min-width: 32px;
+  min-height: 32px;
+  background: alpha({{surface}}, 0.6);
+  color: {{foreground}};
+  border: none;
+  margin: 0 4px;
+  transition: all 200ms ease-in-out;
+}
+
+.widget-mpris > box > button:hover {
+  background: alpha({{accent}}, 0.3);
+}
+
+/* ===== Inhibitors Widget ===== */
+
+.widget-inhibitors {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: alpha({{surface}}, 0.3);
+}
+
+.widget-inhibitors > button {
+  font-size: 13px;
+  color: {{accent}};
+  background: alpha({{accent}}, 0.1);
+  border: 1px solid alpha({{accent}}, 0.3);
+  border-radius: 8px;
+  padding: 4px 12px;
+  transition: all 200ms ease-in-out;
+}
+
+.widget-inhibitors > button:hover {
+  background: alpha({{accent}}, 0.25);
+}
+
+/* ===== Notification History (Scrollable) ===== */
+
+.notification-row .notification-background .notification-content {
+  transition: all 300ms ease-in-out;
+}
+
+.notification-row .notification-background .notification-content .notification-default-action .notification-action {
+  transition: all 200ms ease-in-out;
+}
+
+/* ===== Scrollbar ===== */
+
+scrollbar {
+  border-radius: 8px;
+  background: transparent;
+}
+
+scrollbar slider {
+  background: alpha({{foreground}}, 0.15);
+  border-radius: 8px;
+  min-width: 6px;
+  min-height: 30px;
+  transition: all 200ms ease-in-out;
+}
+
+scrollbar slider:hover {
+  background: alpha({{foreground}}, 0.3);
+}
+
+/* ===== Floating Notification Popup (Slide-In Animation) ===== */
+
+.floating-notifications {
+  background: transparent;
+}
+
+.floating-notifications .notification {
+  animation: slide-in 300ms ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ===== Blank Window (When No Notifications) ===== */
+
+.blank-window {
+  background: transparent;
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  firewalld service: hypr-http
+  Allows outbound HTTP connections (TCP port 80)
+-->
+<service>
+  <short>Hypr-HTTP</short>
+  <description>Allow outbound HTTP connections. Used for package downloads, API calls, and web browsing over unencrypted HTTP.</description>
+  <port protocol="tcp" port="80"/>
+  <destination/>
+</service>

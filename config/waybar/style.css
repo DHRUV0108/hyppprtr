@@ -1,0 +1,180 @@
+/* Waybar Themed Stylesheet
+ * Deployed by modules/15-display.sh
+ * Theme color placeholders ({{...}}) are substituted by hypr-theme engine
+ */
+
+/* === Global === */
+* {
+    font-family: "JetBrains Mono Nerd Font", "Font Awesome 6 Free", sans-serif;
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background-color: alpha({{theme_color_background}}, 0.85);
+    color: {{theme_color_foreground}};
+    transition-property: background-color;
+    transition-duration: 0.3s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* === Tooltip === */
+tooltip {
+    background-color: {{theme_color_surface}};
+    border: 1px solid {{theme_color_accent}};
+    border-radius: 8px;
+    color: {{theme_color_foreground}};
+}
+
+tooltip label {
+    color: {{theme_color_foreground}};
+    padding: 4px 8px;
+}
+
+/* === Module containers === */
+#workspaces,
+#submap,
+#clock,
+#tray,
+#pulseaudio,
+#network,
+#bluetooth,
+#battery,
+#custom-notification {
+    background-color: alpha({{theme_color_surface}}, 0.6);
+    border-radius: 10px;
+    padding: 2px 10px;
+    margin: 4px 2px;
+}
+
+/* === Workspaces === */
+#workspaces {
+    padding: 2px 6px;
+}
+
+#workspaces button {
+    color: {{theme_color_foreground}};
+    background-color: transparent;
+    border-radius: 8px;
+    padding: 2px 6px;
+    margin: 2px;
+    min-width: 20px;
+    transition: all 0.2s ease;
+}
+
+#workspaces button:hover {
+    background-color: alpha({{theme_color_accent}}, 0.3);
+    color: {{theme_color_accent}};
+}
+
+#workspaces button.active {
+    background-color: {{theme_color_accent}};
+    color: {{theme_color_background}};
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    background-color: {{theme_color_error}};
+    color: {{theme_color_background}};
+    animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* === Submap === */
+#submap {
+    background-color: alpha({{theme_color_accent}}, 0.2);
+    color: {{theme_color_accent}};
+    font-weight: bold;
+}
+
+/* === Clock === */
+#clock {
+    font-weight: bold;
+    color: {{theme_color_foreground}};
+}
+
+/* === Tray === */
+#tray {
+    padding: 2px 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: alpha({{theme_color_error}}, 0.3);
+    border-radius: 8px;
+}
+
+/* === PulseAudio === */
+#pulseaudio {
+    color: {{theme_color_foreground}};
+}
+
+#pulseaudio.muted {
+    color: alpha({{theme_color_foreground}}, 0.4);
+}
+
+/* === Network === */
+#network {
+    color: {{theme_color_foreground}};
+}
+
+#network.disconnected {
+    color: alpha({{theme_color_foreground}}, 0.4);
+}
+
+#network.linked {
+    color: {{theme_color_accent}};
+}
+
+/* === Bluetooth === */
+#bluetooth {
+    color: {{theme_color_foreground}};
+}
+
+#bluetooth.connected {
+    color: {{theme_color_accent}};
+}
+
+#bluetooth.disabled {
+    color: alpha({{theme_color_foreground}}, 0.3);
+}
+
+/* === Battery === */
+#battery {
+    color: {{theme_color_foreground}};
+}
+
+#battery.charging,
+#battery.plugged {
+    color: {{theme_color_accent}};
+}
+
+#battery.warning:not(.charging) {
+    background-color: alpha({{theme_color_error}}, 0.2);
+    color: {{theme_color_error}};
+}
+
+#battery.critical:not(.charging) {
+    background-color: {{theme_color_error}};
+    color: {{theme_color_background}};
+    animation: pulse 1s ease-in-out infinite;
+}
+
+/* === Custom notification === */
+#custom-notification {
+    color: {{theme_color_foreground}};
+}

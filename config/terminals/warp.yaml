@@ -1,0 +1,39 @@
+# Warp Terminal Configuration
+# Theme variables ({{theme_*}}) are filled by hypr-theme engine
+
+theme:
+  name: "hypr-setup"
+  background: "{{theme_background}}"
+  foreground: "{{theme_foreground}}"
+  cursor: "{{theme_cursor}}"
+  selection_background: "{{theme_selection_background}}"
+  selection_foreground: "{{theme_selection_foreground}}"
+  ansi:
+    black: "{{theme_color0}}"
+    red: "{{theme_color1}}"
+    green: "{{theme_color2}}"
+    yellow: "{{theme_color3}}"
+    blue: "{{theme_color4}}"
+    magenta: "{{theme_color5}}"
+    cyan: "{{theme_color6}}"
+    white: "{{theme_color7}}"
+  ansi_bright:
+    black: "{{theme_color8}}"
+    red: "{{theme_color9}}"
+    green: "{{theme_color10}}"
+    yellow: "{{theme_color11}}"
+    blue: "{{theme_color12}}"
+    magenta: "{{theme_color13}}"
+    cyan: "{{theme_color14}}"
+    white: "{{theme_color15}}"
+
+font:
+  family: "JetBrains Mono Nerd Font"
+  size: 12
+
+window:
+  opacity: 0.95
+  blur: true
+  padding:
+    x: 12
+    y: 12

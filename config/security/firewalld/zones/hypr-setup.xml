@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  firewalld zone: hypr-setup
+  Default-deny policy with explicit allow for essential outbound services.
+  Designed for the Hypr-Setup desktop environment on Arch Linux.
+
+  Policy:
+    - DROP all inbound connections by default
+    - Allow outbound DNS (port 53), HTTP (port 80), HTTPS (port 443), SSH (port 22)
+    - Allow established/related return traffic (conntrack)
+    - Allow loopback for local services (AI agents, MCP server)
+-->
+<zone target="DROP">
+  <short>Hypr-Setup</short>
+  <description>Zero-trust zone for the Hypr-Setup desktop environment. Default DROP policy with explicit outbound allows for DNS, HTTP, HTTPS, and SSH. Inbound connections are dropped unless explicitly allowed by a service rule.</description>
+
+  <!-- Allow essential outbound services -->
+  <service name="hypr-dns"/>
+  <service name="hypr-http"/>
+  <service name="hypr-https"/>
+  <service name="hypr-ssh-out"/>
+
+  <!-- Allow loopback interface (for AI agents, MCP server, local services) -->
+  <interface name="lo"/>
+
+  <!-- ICMP: allow ping for basic connectivity testing -->
+  <icmp-block-inversion/>
+  <icmp-type name="echo-request"/>
+  <icmp-type name="echo-reply"/>
+
+  <!-- Forward ports: none by default -->
+</zone>

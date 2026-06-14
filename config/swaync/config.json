@@ -1,0 +1,138 @@
+{
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "layer-shell": true,
+  "cssPriority": "application",
+
+  "notification-icon-size": 48,
+  "notification-body-image-height": 100,
+  "notification-body-image-width": 200,
+
+  "timeout": 5,
+  "timeout-low": 3,
+  "timeout-critical": 0,
+
+  "fit-to-screen": true,
+  "control-center-margin-top": 10,
+  "control-center-margin-bottom": 10,
+  "control-center-margin-right": 10,
+  "control-center-margin-left": 0,
+  "control-center-width": 500,
+  "control-center-height": 800,
+  "notification-window-width": 400,
+
+  "keyboard-shortcuts": true,
+  "image-visibility": "when-available",
+  "transition-time": 300,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "script-fail-notify": true,
+
+  "notification-visibility": {},
+
+  "widgets": [
+    "inhibitors",
+    "title",
+    "dnd",
+    "buttons-grid",
+    "mpris",
+    "notifications"
+  ],
+
+  "widget-config": {
+    "inhibitors": {
+      "text": "Inhibitors",
+      "button-text": "Clear All",
+      "clear-all-button": true
+    },
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Clear All"
+    },
+    "dnd": {
+      "text": "Do Not Disturb"
+    },
+    "buttons-grid": {
+      "actions": [
+        {
+          "label": "󰤨",
+          "type": "toggle",
+          "command": "sh -c '[[ $(nmcli radio wifi) == \"enabled\" ]] && nmcli radio wifi off || nmcli radio wifi on'",
+          "update-command": "sh -c '[[ $(nmcli radio wifi) == \"enabled\" ]] && echo true || echo false'"
+        },
+        {
+          "label": "󰂯",
+          "type": "toggle",
+          "command": "sh -c '[[ $(bluetoothctl show | grep \"Powered: yes\") ]] && bluetoothctl power off || bluetoothctl power on'",
+          "update-command": "sh -c '[[ $(bluetoothctl show | grep \"Powered: yes\") ]] && echo true || echo false'"
+        },
+        {
+          "label": "󰃟",
+          "type": "toggle",
+          "command": "sh -c 'brightnessctl set 50%'",
+          "update-command": "sh -c 'echo true'"
+        },
+        {
+          "label": "󰕾",
+          "type": "toggle",
+          "command": "sh -c 'wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle'",
+          "update-command": "sh -c '[[ $(wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -v MUTED) ]] && echo true || echo false'"
+        },
+        {
+          "label": "󰖔",
+          "type": "toggle",
+          "command": "sh -c 'hyprctl keyword decoration:screen_shader ~/.config/hypr/shaders/night-light.glsl 2>/dev/null || busctl --user call rs.wl-gammarelay / rs.wl.gammarelay UpdateTemperature n 500'",
+          "update-command": "sh -c 'echo false'"
+        },
+        {
+          "label": "󰍶",
+          "type": "toggle",
+          "command": "swaync-client -d",
+          "update-command": "swaync-client -D"
+        },
+        {
+          "label": "󰔎",
+          "type": "toggle",
+          "command": "sh -c 'hypr-theme apply $(hypr-theme list | shuf -n1)'",
+          "update-command": "sh -c 'echo false'"
+        },
+        {
+          "label": "󰌾",
+          "type": "toggle",
+          "command": "loginctl lock-session",
+          "update-command": "sh -c 'echo false'"
+        },
+        {
+          "label": "󰒲",
+          "type": "toggle",
+          "command": "systemctl suspend",
+          "update-command": "sh -c 'echo false'"
+        },
+        {
+          "label": "󰜉",
+          "type": "toggle",
+          "command": "systemctl reboot",
+          "update-command": "sh -c 'echo false'"
+        },
+        {
+          "label": "󰐥",
+          "type": "toggle",
+          "command": "systemctl poweroff",
+          "update-command": "sh -c 'echo false'"
+        }
+      ]
+    },
+    "mpris": {
+      "image-size": 96,
+      "image-radius": 12
+    },
+    "notifications": {
+      "notification-max": 100,
+      "notification-history-max": 100,
+      "notification-max-age": 86400
+    }
+  }
+}

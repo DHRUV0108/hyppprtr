@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  firewalld service: hypr-dns
+  Allows outbound DNS resolution (TCP and UDP port 53)
+-->
+<service>
+  <short>Hypr-DNS</short>
+  <description>Allow outbound DNS queries for name resolution. Required for all network operations including package management, API calls, and web browsing.</description>
+  <port protocol="tcp" port="53"/>
+  <port protocol="udp" port="53"/>
+  <destination/>
+</service>

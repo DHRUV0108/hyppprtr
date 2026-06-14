@@ -1,0 +1,35 @@
+# Containerfile for CrewAI agent framework
+# Built and run via rootless Podman with localhost-only networking
+# Language policy: Python tools MUST run in containers, never on host
+
+FROM python:3.12-slim AS base
+
+LABEL org.opencontainers.image.title="hypr-setup/crewai"
+LABEL org.opencontainers.image.description="CrewAI multi-agent framework (sandboxed)"
+LABEL org.opencontainers.image.source="https://github.com/crewAIInc/crewAI"
+LABEL dev.hypr-setup.component="ai-harness"
+LABEL dev.hypr-setup.runtime="python"
+LABEL dev.hypr-setup.network="localhost-only"
+
+# Install system dependencies
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        git \
+        curl \
+        ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user
+RUN groupadd -r crewai && \
+    useradd -r -g crewai -m -d /home/crewai -s /bin/bash crewai
+
+# Install crewai via pip
+RUN pip install --no-cache-dir crewai crewai-tools
+
+# Set working directory for bind-mounted project files
+WORKDIR /workspace
+
+# Switch to non-root user
+USER crewai
+
+ENTRYPOINT ["crewai"]
